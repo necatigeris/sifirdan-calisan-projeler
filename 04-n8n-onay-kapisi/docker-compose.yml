@@ -1,0 +1,23 @@
+# n8n + yerel test alıcısı. Sadece bu bilgisayardan erişilir (127.0.0.1).
+# Başlat:  docker compose up -d     →  editör: http://127.0.0.1:5679
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    ports:
+      - "127.0.0.1:5679:5678"
+    environment:
+      - N8N_SECURE_COOKIE=false          # yalnızca yerel deneme için
+      - WEBHOOK_URL=http://127.0.0.1:5679/
+      - GENERIC_TIMEZONE=Europe/Istanbul
+      - TZ=Europe/Istanbul
+    volumes:
+      - n8n_data:/home/node/.n8n
+  mgai-alici:                            # akıştaki adresler bu adı kullanır: http://mgai-alici:47681
+    image: python:3.12-alpine
+    command: python3 -u /app/alici.py 0.0.0.0 47681
+    ports:
+      - "127.0.0.1:47681:47681"
+    volumes:
+      - ./alici.py:/app/alici.py:ro
+volumes:
+  n8n_data:

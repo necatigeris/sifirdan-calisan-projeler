@@ -1,0 +1,345 @@
+{
+ "id": "onayKapisi01",
+ "name": "Onay Kapılı Gönderim",
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "saveDataSuccessExecution": "all",
+  "saveDataErrorExecution": "all"
+ },
+ "nodes": [
+  {
+   "id": "a1",
+   "name": "Form",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    300
+   ],
+   "webhookId": "8c1f2a3e-0001-4a7b-9c11-0d2b3f4e5a61",
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "icerik",
+    "responseMode": "responseNode",
+    "options": {}
+   }
+  },
+  {
+   "id": "a2",
+   "name": "Doğrula",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    240,
+    300
+   ],
+   "parameters": {
+    "mode": "runOnceForEachItem",
+    "jsCode": "// Gelen isteği kontrol et: eksik alan, uzunluk, yasaklı ifade, tekrar\nconst b = $json.body || {};\nconst hatalar = [];\nconst id = String(b.id ?? '').trim();\nconst baslik = String(b.baslik ?? '').trim();\nconst metin = String(b.metin ?? '').trim();\n\nif (!id) hatalar.push('id zorunlu');\nif (baslik.length < 3 || baslik.length > 120) hatalar.push('baslik 3-120 karakter olmalı');\nif (metin.length < 10 || metin.length > 2000) hatalar.push('metin 10-2000 karakter olmalı');\n\nconst yasakli = ['şifre', 'kredi kartı', 'iban'];\n// Türkçede 'I' küçülünce 'ı' olur: IBAN → ıban. Karşılaştırmadan önce ı'yı i yap.\nconst kucult = s => s.toLocaleLowerCase('tr').replace(/ı/g, 'i');\nconst tum = kucult(baslik + ' ' + metin);\nfor (const w of yasakli) if (tum.includes(kucult(w))) hatalar.push('yasaklı ifade: ' + w);\n\n// Aynı id ikinci kez gelirse işleme alma (akış aktifken kalıcı)\nconst veri = $getWorkflowStaticData('global');\nveri.islenen = veri.islenen || [];\nlet durum = hatalar.length ? 'hata' : 'gecerli';\nif (durum === 'gecerli' && veri.islenen.includes(id)) durum = 'tekrar';\nif (durum === 'gecerli') veri.islenen = [...veri.islenen, id].slice(-500);\n\nreturn { json: { durum, hatalar, id, baslik, metin } };"
+   }
+  },
+  {
+   "id": "a3",
+   "name": "Duruma göre",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    480,
+    300
+   ],
+   "parameters": {
+    "mode": "expression",
+    "numberOutputs": 3,
+    "output": "={{ { gecerli: 0, hata: 1, tekrar: 2 }[$json.durum] }}"
+   }
+  },
+  {
+   "id": "b1",
+   "name": "202 · Onay bekliyor",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    720,
+    100
+   ],
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ JSON.stringify({ durum: 'onay_bekliyor', id: $json.id }) }}",
+    "options": {
+     "responseCode": 202
+    }
+   }
+  },
+  {
+   "id": "b2",
+   "name": "Onay iste",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    960,
+    100
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://mgai-alici:47681/onay-istegi",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ id: $('Doğrula').item.json.id, baslik: $('Doğrula').item.json.baslik, onay_linki: $execution.resumeUrl + '&karar=onay', red_linki: $execution.resumeUrl + '&karar=red' }) }}",
+    "options": {}
+   }
+  },
+  {
+   "id": "b3",
+   "name": "İnsan onayını bekle",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    1200,
+    100
+   ],
+   "webhookId": "8c1f2a3e-0002-4a7b-9c11-0d2b3f4e5a62",
+   "parameters": {
+    "resume": "webhook",
+    "httpMethod": "GET",
+    "limitWaitTime": true,
+    "limitType": "afterTimeInterval",
+    "resumeAmount": 24,
+    "resumeUnit": "hours",
+    "options": {}
+   }
+  },
+  {
+   "id": "b4",
+   "name": "Onaylandı mı?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    1440,
+    100
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "k1",
+       "leftValue": "={{ $json.query?.karar }}",
+       "rightValue": "onay",
+       "operator": {
+        "type": "string",
+        "operation": "equals"
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "b5",
+   "name": "Gönder",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1680,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://mgai-alici:47681/gonder",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ id: $('Doğrula').item.json.id, baslik: $('Doğrula').item.json.baslik, metin: $('Doğrula').item.json.metin }) }}",
+    "options": {}
+   }
+  },
+  {
+   "id": "b6",
+   "name": "Reddedildi raporu",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1680,
+    200
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://mgai-alici:47681/hata-raporu",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ id: $('Doğrula').item.json.id, sebep: 'onaylanmadı (red ya da zaman aşımı)' }) }}",
+    "options": {}
+   }
+  },
+  {
+   "id": "c1",
+   "name": "Hata raporu",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    720,
+    340
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://mgai-alici:47681/hata-raporu",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ id: $json.id || null, sebep: 'doğrulama', hatalar: $json.hatalar }) }}",
+    "options": {}
+   }
+  },
+  {
+   "id": "c2",
+   "name": "400 · Hatalı istek",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    960,
+    340
+   ],
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ JSON.stringify({ durum: 'hata', hatalar: $('Doğrula').item.json.hatalar }) }}",
+    "options": {
+     "responseCode": 400
+    }
+   }
+  },
+  {
+   "id": "d1",
+   "name": "200 · Zaten işlendi",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    720,
+    540
+   ],
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ JSON.stringify({ durum: 'tekrar', id: $json.id }) }}",
+    "options": {
+     "responseCode": 200
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Form": {
+   "main": [
+    [
+     {
+      "node": "Doğrula",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Doğrula": {
+   "main": [
+    [
+     {
+      "node": "Duruma göre",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Duruma göre": {
+   "main": [
+    [
+     {
+      "node": "202 · Onay bekliyor",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Hata raporu",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "200 · Zaten işlendi",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "202 · Onay bekliyor": {
+   "main": [
+    [
+     {
+      "node": "Onay iste",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Onay iste": {
+   "main": [
+    [
+     {
+      "node": "İnsan onayını bekle",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "İnsan onayını bekle": {
+   "main": [
+    [
+     {
+      "node": "Onaylandı mı?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Onaylandı mı?": {
+   "main": [
+    [
+     {
+      "node": "Gönder",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Reddedildi raporu",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Hata raporu": {
+   "main": [
+    [
+     {
+      "node": "400 · Hatalı istek",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "pinData": {}
+}
