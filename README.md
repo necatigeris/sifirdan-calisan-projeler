@@ -13,10 +13,11 @@
 | 2 | Python + SQLite ile sıfırdan REST API (test paneliyle) | [`02-gorev-api`](02-gorev-api) | 13 |
 | 3 | Repo Radarı: GitHub'da yükselen projeleri bulan bot | [`03-repo-radar`](03-repo-radar) | 13 |
 | 4 | n8n ile onay kapılı otomasyon (insan onayı olmadan gönderim yok) | [`04-n8n-onay-kapisi`](04-n8n-onay-kapisi) | 6 uçtan uca |
+| 5 | Site Nöbetçisi: siten çökünce haber veren bot (panel + webhook) | [`05-site-nobetcisi`](05-site-nobetcisi) | 15 |
 
 ## Kurulum
 
-1–3. bölümler ek paket istemez; **Python 3.10+** yeterli. 4. bölüm için ayrıca **Docker** gerekir.
+1–3. ve 5. bölümler ek paket istemez; **Python 3.10+** yeterli. 4. bölüm için ayrıca **Docker** gerekir.
 
 ```bash
 git clone https://github.com/necatigeris/sifirdan-calisan-projeler

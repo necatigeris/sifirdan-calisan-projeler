@@ -1,0 +1,11 @@
+{
+  "webhook": "",
+  "zaman_asimi": 5,
+  "siteler": [
+    {"ad": "Python.org", "url": "https://www.python.org/"},
+    {"ad": "Örnek site", "url": "https://example.com/"},
+    {"ad": "Vikipedi (Türkçe adres)", "url": "https://tr.wikipedia.org/wiki/Türkiye"},
+    {"ad": "Bakımdaki servis (503)", "url": "https://httpbin.org/status/503"},
+    {"ad": "Süresi dolmuş sertifika", "url": "https://expired.badssl.com/"}
+  ]
+}
