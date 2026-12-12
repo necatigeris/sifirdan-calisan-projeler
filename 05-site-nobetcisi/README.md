@@ -50,3 +50,10 @@ python3 -m unittest -v test_nobetci   # 15 test, internete çıkmaz
 - Sadece "cevap geliyor mu" bakar; sayfanın içeriği doğru mu, ödeme çalışıyor mu bilmez.
 - Panelde kimlik doğrulama yok; yalnızca 127.0.0.1'de açılır, internete açmadan önce koruma ekle.
 - Başkasının sitesini sık aralıklarla yoklama; kendi sitelerin için kullan.
+
+## Ödevin çözümü (6. bölümün başında)
+`odev_sertifika.py`: sertifikanın bitmesine kaç gün kaldığını `ssl` + `getpeercert()["notAfter"]` ile hesaplar,
+14 günden az kaldıysa `UYARI` yazar.
+```bash
+python3 odev_sertifika.py www.python.org github.com
+```

@@ -1,0 +1,34 @@
+{
+  "Gelir": [
+    "maaş"
+  ],
+  "Kira": [
+    "kira"
+  ],
+  "Market": [
+    "migros",
+    "bim ",
+    "a101",
+    "şok market",
+    "carrefour"
+  ],
+  "Faturalar": [
+    "enerjisa",
+    "igdaş",
+    "türk telekom",
+    "turkcell",
+    "netflix",
+    "spotify"
+  ],
+  "Ulaşım": [
+    "istanbulkart",
+    "bitaksi",
+    "shell",
+    "opet"
+  ],
+  "Yeme-içme": [
+    "yemeksepeti",
+    "getir",
+    "kahve"
+  ]
+}
