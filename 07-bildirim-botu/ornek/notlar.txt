@@ -1,0 +1,1 @@
+Örnek klasör: "yeni dosyalar" kaynağı bu klasörde son 24 saatte değişen dosyaları sayar.

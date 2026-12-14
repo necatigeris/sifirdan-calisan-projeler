@@ -1,0 +1,18 @@
+{
+  "kaynaklar": [
+    {"tur": "disk", "yollar": ["/"], "esik": 90},
+    {"tur": "yeni_dosyalar", "klasor": "ornek", "saat": 24},
+    {"tur": "log", "dosya": "ornek/uygulama.log", "kelime": "ERROR"},
+    {"tur": "hatirlatma", "gun": 3, "liste": {
+      "2026-12-15": "Kira ödemesi",
+      "2026-12-16": "Elektrik faturası son gün",
+      "2027-01-05": "Araç muayenesi"
+    }}
+  ],
+  "kanallar": [
+    {"tur": "webhook", "ad": "webhook", "url": "http://127.0.0.1:8026/", "bicim": "discord",
+     "zaman_asimi": 5, "deneme": 2},
+    {"tur": "eposta", "ad": "e-posta", "sunucu": "127.0.0.1", "port": 8025, "starttls": false,
+     "kimden": "bot@example.com", "kime": ["ben@example.com"], "zaman_asimi": 5}
+  ]
+}

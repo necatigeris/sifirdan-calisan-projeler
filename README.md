@@ -15,10 +15,11 @@
 | 4 | n8n ile onay kapılı otomasyon (insan onayı olmadan gönderim yok) | [`04-n8n-onay-kapisi`](04-n8n-onay-kapisi) | 6 uçtan uca |
 | 5 | Site Nöbetçisi: siten çökünce haber veren bot (panel + webhook) | [`05-site-nobetcisi`](05-site-nobetcisi) | 15 |
 | 6 | Harcama Takipçisi: banka ekstresinden aylık harcama özeti (kategori kuralları + rapor) | [`06-harcama-takipcisi`](06-harcama-takipcisi) | 15 |
+| 7 | Bildirim Botu: her gün e-posta ya da webhook ile kısa özet (günde bir kez, zaman aşımı, tekrar deneme) | [`07-bildirim-botu`](07-bildirim-botu) | 15 |
 
 ## Kurulum
 
-1–3., 5. ve 6. bölümler ek paket istemez; **Python 3.10+** yeterli. 4. bölüm için ayrıca **Docker** gerekir.
+1–3. ve 5–7. bölümler ek paket istemez; **Python 3.10+** yeterli. 4. bölüm için ayrıca **Docker** gerekir.
 
 ```bash
 git clone https://github.com/necatigeris/sifirdan-calisan-projeler

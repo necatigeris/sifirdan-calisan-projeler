@@ -59,3 +59,10 @@ Karşılaştırmada büyük/küçük harf ve i/ı/İ/I farkı yok sayılır (`NE
 - Aynı işlem iki farklı ekstrede farklı açıklamayla görünürse (ör. önce "provizyon", sonra kesin)
   iki kez sayılabilir.
 - Gerçek ekstreni paylaşma: `harcama.db` ve CSV dosyaları kişisel veridir, depoya ekleme.
+
+## Ödevin çözümü (7. bölümün başında)
+`odev_butce.py` + `butce.json`: her kategori için aylık limit (tam TL). Ay içinde harcanan limitin %80'ini
+geçerse `UYARI`, limiti aşarsa `AŞILDI` yazar. Limitler de kuruşa çevrilir, float kullanılmaz.
+```bash
+python3 odev_butce.py 2026-11
+```

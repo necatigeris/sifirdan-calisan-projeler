@@ -1,0 +1,6 @@
+2026-12-13 23:58:02 INFO  yedekleme başladı
+2026-12-13 23:58:40 INFO  yedekleme bitti (412 dosya)
+2026-12-14 02:00:01 INFO  rapor oluşturuldu
+2026-12-14 02:15:09 ERROR veritabanı bağlantısı koptu, yeniden deneniyor
+2026-12-14 02:15:12 INFO  bağlantı yeniden kuruldu
+2026-12-14 03:30:44 ERROR disk yazma hatası: /yedek/gunluk.tar.gz (No space left on device)
