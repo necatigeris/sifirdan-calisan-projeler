@@ -70,3 +70,12 @@ Her saat başı çalışır ama her kanala günde bir kez gönderir; 08:00'de gi
 - "Günde bir kez" kaydı yerel `bildirim.db` dosyasındadır; botu iki ayrı makinede çalıştırırsan iki kez gönderir.
 - Disk yüzdesi `shutil.disk_usage` ile hesaplanır; `df` çıktısından bir iki puan farklı olabilir (ayrılmış bloklar).
 - Webhook adresi bir şifre gibidir: bilen herkes kanalına mesaj atabilir. Depoya ekleme.
+
+## Ödevin çözümü (8. bölümün başında)
+`odev_sessiz.py` + `ayarlar_odev.json`: özetteki uyarı sayısı 0 ise bot susar; yalnız pazartesi haftalık
+"her şey yolunda" mesajı gider. Uyarı varsa her gün gönderilir. `bildirim.py` değişmez, onun fonksiyonları kullanılır.
+```bash
+python3 yerel_alici.py &                               # deneme alıcısı
+python3 odev_sessiz.py 2026-12-22 ayarlar_odev.json    # Salı, uyarı yok -> sessiz
+python3 odev_sessiz.py 2026-12-21 ayarlar_odev.json    # Pazartesi -> gönderir
+```
