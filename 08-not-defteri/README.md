@@ -47,3 +47,12 @@ Kısayol için: `alias n="python3 ~/sifirdan-calisan-projeler/08-not-defteri/not
 - Sadeleştirme yüzünden "kır" ile "kir" aynı aranır; çoğu not için sorun olmaz ama tam eşleşme gerekiyorsa farkı bil.
 - Kelime ortasından arama yoktur ("plan" araması "haftalıkplan"ı bulmaz); FTS5 kelime başından eşleştirir.
 - Tek kullanıcı ve tek bilgisayar içindir; eşitleme (senkron) yok. Yedek için `disa-aktar`.
+
+## Ödevin çözümü (9. bölümün başında)
+`odev_son.py`: `ara` komutuna `--son N` seçeneği; yalnız son N günde eklenen ya da düzenlenen notlar gelir.
+`notlar.py` değişmez; onun güvenli sorgusu (`sorgu_kur`) kullanılır, `guncelleme` sütunu ISO metni olduğu için
+`>=` ile doğrudan karşılaştırılır.
+```bash
+python3 odev_son.py ara fatura --son 7
+python3 odev_son.py ara fatura --son 30 -e ev
+```

@@ -17,10 +17,11 @@
 | 6 | Harcama Takipçisi: banka ekstresinden aylık harcama özeti (kategori kuralları + rapor) | [`06-harcama-takipcisi`](06-harcama-takipcisi) | 15 |
 | 7 | Bildirim Botu: her gün e-posta ya da webhook ile kısa özet (günde bir kez, zaman aşımı, tekrar deneme) | [`07-bildirim-botu`](07-bildirim-botu) | 15 |
 | 8 | Komut satırından not defteri: SQLite FTS5 tam metin arama (Türkçe arama, etiketler, Markdown'a dışa aktarma) | [`08-not-defteri`](08-not-defteri) | 15 |
+| 9 | Fotoğraf Düzenleyici: çekim tarihine (EXIF) göre klasörler, SHA-256 doğrulamalı kopya, geri alma | [`09-foto-duzenleyici`](09-foto-duzenleyici) | 15 |
 
 ## Kurulum
 
-1–3. ve 5–8. bölümler ek paket istemez; **Python 3.10+** yeterli. 4. bölüm için ayrıca **Docker** gerekir.
+1–3. ve 5–9. bölümler ek paket istemez; **Python 3.10+** yeterli. 4. bölüm için ayrıca **Docker** gerekir.
 
 ```bash
 git clone https://github.com/necatigeris/sifirdan-calisan-projeler
