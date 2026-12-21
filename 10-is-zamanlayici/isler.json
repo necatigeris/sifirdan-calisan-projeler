@@ -1,0 +1,7 @@
+{
+  "isler": [
+    {"ad": "yedek",    "zaman": "30 3 * * *",     "komut": ["python", "ornek_is.py", "yedek"]},
+    {"ad": "rapor",    "zaman": "0 9 * * 1-5",    "komut": ["python", "ornek_is.py", "kararsiz"], "deneme": 3, "bekle_dk": 5},
+    {"ad": "kontrol",  "zaman": "*/15 9-17 * * *", "komut": ["python", "ornek_is.py", "takilan"], "deneme": 1, "sure_siniri_sn": 2}
+  ]
+}
