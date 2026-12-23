@@ -56,3 +56,12 @@ python3 zamanlayici.py dongu                            # açık kaldığı sür
 - Süre sınırı yalnız başlatılan programı durdurur; onun açtığı başka programlar kalabilir.
 - Saat dilimi bilgisayarın yerel saatidir. Yaz saati geçişi olan yerlerde atlanan saatteki işler gecikebilir.
 - Linux'ta denendi; Windows kilidi kodda var ama bu bölümde Windows'ta çalıştırılmadı.
+
+## Ödev çözümü (11. bölümün başında)
+`odev_haber.py`: bir iş bütün denemelerini tüketip `başarısız` olunca `basarisiz_olunca` alanındaki komut **bir kez** çalışır.
+`zamanlayici.py`'ye dokunmaz; `bak` yerine kullanılır. Örnek ayar `isler_odev.json` (rapor 2 denemede de başarısız olur).
+```bash
+cp isler_odev.json isler.json
+python3 odev_haber.py --an "2026-12-21 09:00"     # deneme 1/2, yeniden 09:05
+python3 odev_haber.py --an "2026-12-21 09:05"     # deneme 2/2 başarısız → haber
+```

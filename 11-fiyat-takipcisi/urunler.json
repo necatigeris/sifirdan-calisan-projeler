@@ -1,0 +1,11 @@
+{
+  "bekle_sn": 1,
+  "zaman_asimi_sn": 10,
+  "webhook": "",
+  "urunler": [
+    {"ad": "kulaklik", "url": "http://127.0.0.1:8081/urun/kulaklik-k200"},
+    {"ad": "termos",   "url": "http://127.0.0.1:8081/urun/termos-750", "hedef": "400,00"},
+    {"ad": "lamba",    "url": "http://127.0.0.1:8081/urun/masa-lambasi"},
+    {"ad": "kampanya", "url": "http://127.0.0.1:8081/kampanya/gunun-firsati"}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "isler": [
+    {"ad": "yedek",    "zaman": "30 3 * * *",  "komut": ["python", "ornek_is.py", "yedek"]},
+    {"ad": "rapor",    "zaman": "0 9 * * 1-5", "komut": ["python", "ornek_is.py", "kararsiz"], "deneme": 2, "bekle_dk": 5,
+     "basarisiz_olunca": ["python", "-c", "import sys; print('HABER:', sys.argv[1], 'bütün denemelerde başarısız oldu')", "rapor"]}
+  ]
+}

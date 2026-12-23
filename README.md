@@ -19,10 +19,11 @@
 | 8 | Komut satırından not defteri: SQLite FTS5 tam metin arama (Türkçe arama, etiketler, Markdown'a dışa aktarma) | [`08-not-defteri`](08-not-defteri) | 15 |
 | 9 | Fotoğraf Düzenleyici: çekim tarihine (EXIF) göre klasörler, SHA-256 doğrulamalı kopya, geri alma | [`09-foto-duzenleyici`](09-foto-duzenleyici) | 15 |
 | 10 | İş Zamanlayıcı: cron ifadesi, SQLite kuyruk, dosya kilidi, artan aralıkla yeniden deneme | [`10-is-zamanlayici`](10-is-zamanlayici) | 15 |
+| 11 | Fiyat Takipçisi: JSON-LD'den fiyat, kuruş hesabı, SQLite geçmiş, fiyat düşünce haber (robots.txt'ye uyar) | [`11-fiyat-takipcisi`](11-fiyat-takipcisi) | 15 |
 
 ## Kurulum
 
-1–3. ve 5–10. bölümler ek paket istemez; **Python 3.10+** yeterli. 4. bölüm için ayrıca **Docker** gerekir.
+1–3. ve 5–11. bölümler ek paket istemez; **Python 3.10+** yeterli. 4. bölüm için ayrıca **Docker** gerekir.
 
 ```bash
 git clone https://github.com/necatigeris/sifirdan-calisan-projeler
