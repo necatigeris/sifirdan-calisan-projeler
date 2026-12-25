@@ -56,3 +56,11 @@ Her gün kendiliğinden çalışması için 10. bölümdeki zamanlayıcıya ya d
   Birçok mağaza otomatik erişimi yasaklar ya da engeller; resmî bir API varsa onu kullan.
 - Para birimi çevirmez; `priceCurrency` farklı olan ürünleri karıştırma.
 - Linux'ta denendi; Windows'ta çalıştırılmadı.
+
+## Ödev çözümü (12. bölümün başında)
+`odev_grafik.py`: bir ürünün fiyat geçmişini terminalde çubuk grafik olarak çizer. `fiyat_takip.py`'ye dokunmaz.
+Çubuğun boyu fiyatın en düşük ile en yüksek arasındaki yerini gösterir; stokta olmayan günler boş satırdır.
+```bash
+python3 odev_grafik.py termos
+python3 odev_grafik.py termos --genislik 16
+```
