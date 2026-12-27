@@ -21,10 +21,11 @@
 | 10 | İş Zamanlayıcı: cron ifadesi, SQLite kuyruk, dosya kilidi, artan aralıkla yeniden deneme | [`10-is-zamanlayici`](10-is-zamanlayici) | 15 |
 | 11 | Fiyat Takipçisi: JSON-LD'den fiyat, kuruş hesabı, SQLite geçmiş, fiyat düşünce haber (robots.txt'ye uyar) | [`11-fiyat-takipcisi`](11-fiyat-takipcisi) | 15 |
 | 12 | Artımlı Yedekleme: yalnız değişeni sakla, SHA-256 içerik adresli depo, geri yükleme, bozulma kontrolü | [`12-artimli-yedekleme`](12-artimli-yedekleme) | 15 |
+| 13 | CSV Birleştirici: farklı kodlama, ayraç ve başlıkları tek temiz tabloda birleştir; tekrar ve bozuk satır ayıklama | [`13-csv-birlestirici`](13-csv-birlestirici) | 15 |
 
 ## Kurulum
 
-1–3. ve 5–12. bölümler ek paket istemez; **Python 3.10+** yeterli. 4. bölüm için ayrıca **Docker** gerekir.
+1–3. ve 5–13. bölümler ek paket istemez; **Python 3.10+** yeterli. 4. bölüm için ayrıca **Docker** gerekir.
 
 ```bash
 git clone https://github.com/necatigeris/sifirdan-calisan-projeler

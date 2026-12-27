@@ -1,0 +1,11 @@
+{
+ "aciklama": "Her ortak sütun için kaynak dosyalarda görülebilecek başlık adları. Büyük/küçük harf, boşluk ve _ fark etmez.",
+ "sutunlar": {
+  "ad": ["ad soyad", "adı soyadı", "adı", "isim", "name", "full name", "müşteri"],
+  "eposta": ["e-posta", "e posta", "email", "e-mail", "mail"],
+  "telefon": ["tel", "telefon no", "cep", "gsm", "phone", "mobile"],
+  "sehir": ["şehir", "il", "city"],
+  "tarih": ["kayıt tarihi", "tarih", "created at", "date"]
+ },
+ "zorunlu": ["ad"]
+}

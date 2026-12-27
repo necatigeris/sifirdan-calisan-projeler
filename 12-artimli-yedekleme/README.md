@@ -56,3 +56,14 @@ zamanlayıcıya ya da crontab'a ekleyebilirsin (depoyu **başka bir diske** koy)
 - Büyük bir dosyanın küçük bir kısmı değişse bile dosyanın tamamı yeniden saklanır (parça parça saklamaz).
 - Bir yedek, aynı diskte durduğu sürece disk arızasına karşı korumaz: depoyu harici bir diske ya da başka bir bilgisayara koy.
 - Sahiplik (chown), ACL ve boş klasörler geri yüklenmez. Linux'ta denendi; Windows'ta çalıştırılmadı.
+
+## Ödev çözümü (13. bölümün başında gösterildi)
+`odev_yedekdisi.py`: kaynak klasördeki `.yedekdisi` dosyasına uyan dosya ve klasörler yedeğe girmez. `yedekle.py`'ye
+dokunmaz; onun `dosyalari_gez()` fonksiyonunu sarar, `al` dışındaki komutlar aynıdır.
+```bash
+printf '# yedeğe girmesin\n*.tmp\nönbellek/\n' > belgeler/.yedekdisi
+python3 odev_yedekdisi.py al belgeler depo
+#   yedek dışı: 3 dosya atlandı (taslak.tmp, fotograflar/önbellek/kucuk_001.jpg, önbellek/sayfa.bin)
+```
+Desenler `fnmatch` ile: `*.tmp` her klasörde adı uyan dosya, sonu `/` olan `önbellek/` o adlı klasörün tamamı,
+`/` içeren `video/*.mp4` kaynağa göre yolun tamamı.
