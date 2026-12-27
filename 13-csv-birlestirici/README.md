@@ -24,9 +24,12 @@ sütun bir dosyada bulunamazsa **hiçbir dosya yazılmaz** (çıkış kodu 1).
 
 Örnek çıktı (`ornek_uret.py` dosyalarıyla):
 ```
+excel_listesi.txt    utf-16     sekme  5 satır
 magaza_kasim.csv     cp1254     ;      6 satır
 web_formu.csv        utf-8-sig  ,      6 satır
-excel_listesi.txt    utf-16     sekme  5 satır
+  tekrar  magaza_kasim.csv:4 = excel_listesi.txt:6
+  ...
+  BOZUK   web_formu.csv:4  5 alan bekleniyordu, 6 geldi
   ...
 okunan 17 · temiz 8 · tekrar 5 · bozuk 4
 ```
