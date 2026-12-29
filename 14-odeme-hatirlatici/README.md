@@ -47,7 +47,7 @@ var olan etkinliği yeniden eklemek yerine günceller (uygulamaya göre değişe
   28 Mart, 28 Nisan… Kredi kartının son ödeme günü Mart'ta 31 yerine 28 (pazara denk geldiği için 26) çıktı; 29 Şubat
   kaskosu 2028'de de 28 Şubat oldu. Düzeltme: k. tarih = ilk ay + k × adım, gün = min(gün, ayın son günü).
 - **75 karakter ≠ 75 oktet:** ilk sürüm `.ics` satırlarını 75 karakterde katlıyordu. RFC 5545 sınırı oktettir; Türkçe harfler
-  UTF-8'de 2 bayt olduğu için 13 satır 75 baytı aştı (en uzunu 81). Baytla kesmek de yetmez: `"Yılbaşı".encode()[:4]` bir
+  UTF-8'de 2 bayt olduğu için 13 satır 75 baytı aştı (en uzunu 80). Baytla kesmek de yetmez: `"Yılbaşı".encode()[:4]` bir
   harfi ortadan böler. Düzeltme: karakter karakter ilerle, sıradaki karakterin baytları sığmıyorsa satırı orada kır.
 
 İkisi de testlere çevrildi (`test_02`, `test_03`, `test_04`, `test_12`).
