@@ -1,0 +1,13 @@
+{
+  "aciklama": "Her yıl aynı olan resmî tatiller (AA-GG). Dini bayramların tarihi her yıl değişir: 'tarihler' altına kendin ekle.",
+  "her_yil": {
+    "01-01": "Yılbaşı",
+    "04-23": "23 Nisan",
+    "05-01": "1 Mayıs",
+    "05-19": "19 Mayıs",
+    "07-15": "15 Temmuz",
+    "08-30": "30 Ağustos",
+    "10-29": "29 Ekim"
+  },
+  "tarihler": {}
+}

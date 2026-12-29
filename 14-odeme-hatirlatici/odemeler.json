@@ -1,0 +1,11 @@
+{
+  "odemeler": [
+    {"ad": "Kira", "tutar": "17.500,00", "tekrar": "aylik", "gun": 1, "is_gunu": "sonraki", "hatirlat": 3},
+    {"ad": "Dizi aboneliği", "tutar": "229,99", "tekrar": "aylik", "gun": 7},
+    {"ad": "Elektrik", "tutar": "1.240,50", "tekrar": "aylik", "gun": 15, "is_gunu": "sonraki"},
+    {"ad": "İnternet", "tutar": "449,90", "tekrar": "aylik", "gun": 20},
+    {"ad": "Kredi kartı", "tutar": "8.750,00", "tekrar": "aylik", "gun": 31, "is_gunu": "onceki", "hatirlat": 3},
+    {"ad": "Site aidatı", "tutar": "4.500,00", "tekrar": "3aylik", "gun": 31, "ilk_ay": "2026-10", "is_gunu": "sonraki"},
+    {"ad": "Kasko", "tutar": "14.200,00", "tekrar": "yillik", "gun": 29, "ilk_ay": "2024-02", "hatirlat": 7}
+  ]
+}

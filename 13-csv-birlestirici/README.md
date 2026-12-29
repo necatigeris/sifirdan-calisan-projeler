@@ -52,3 +52,13 @@ okunan 17 · temiz 8 · tekrar 5 · bozuk 4
 - `03/11/2026` gün/ay/yıl kabul edilir; ABD biçimindeki (ay/gün/yıl) tarihler yanlış okunur ya da bozuk sayılır.
 - Bütün dosyalar belleğe okunur; birkaç yüz bin satıra kadar rahat, çok büyük dosyalar için uygun değil.
 - Kişisel veri içeren listeleri paylaşırken ilgili kurallara (KVKK) dikkat et. Linux'ta Python 3.12 ve 3.13 ile denendi.
+
+## Ödev çözümü (14. bölümün başında gösterildi)
+`odev_cakisma.py`: tekrar eden kişide iki dolu ve farklı değer varsa `cakisma.csv`'ye yazar (kişi, sütun, ilk değer ve
+yeri, sonraki değer ve yeri). `birlestir.py`'ye dokunmaz; onun okuma ve temizleme fonksiyonlarını kullanır, tekrar kuralı aynıdır.
+```bash
+python3 odev_cakisma.py girdi/* --cikti cakisma.csv
+#   Ayşe Yılmaz     tarih  2026-11-03 (magaza_kasim.csv:2)  ≠  2026-11-12 (web_formu.csv:2)
+#   ...
+# 4 çakışma → cakisma.csv
+```
