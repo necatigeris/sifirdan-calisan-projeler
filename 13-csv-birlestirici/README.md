@@ -58,7 +58,7 @@ okunan 17 · temiz 8 · tekrar 5 · bozuk 4
 yeri, sonraki değer ve yeri). `birlestir.py`'ye dokunmaz; onun okuma ve temizleme fonksiyonlarını kullanır, tekrar kuralı aynıdır.
 ```bash
 python3 odev_cakisma.py girdi/* --cikti cakisma.csv
-#   Ayşe Yılmaz     tarih  2026-11-03 (magaza_kasim.csv:2)  ≠  2026-11-12 (web_formu.csv:2)
+#   Ayşe Yılmaz     tarih  2026-11-03  ≠  2026-11-12      (yerleri cakisma.csv'de)
 #   ...
 # 4 çakışma → cakisma.csv
 ```

@@ -48,7 +48,7 @@ def main(argv):
         print(f"HATA: {e}")
         return 1
     for c in bulunan:
-        print(f"  {c['kisi']:<15} {c['sutun']:<6} {c['ilk_deger']} ({c['ilk_yer']})  ≠  {c['sonraki_deger']} ({c['sonraki_yer']})")
+        print(f"  {c['kisi']:<15} {c['sutun']:<6} {c['ilk_deger']}  ≠  {c['sonraki_deger']}")
     b.csv_yaz(cikti, ["kisi", "sutun", "ilk_deger", "ilk_yer", "sonraki_deger", "sonraki_yer"], bulunan)
     print(f"{len(bulunan)} çakışma → {cikti}")
     return 0
