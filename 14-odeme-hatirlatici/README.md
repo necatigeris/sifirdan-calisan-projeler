@@ -59,3 +59,20 @@ var olan etkinliği yeniden eklemek yerine günceller (uygulamaya göre değişe
 - Ödendi bilgisi tutulmaz; geçmiş ödemeler listelenmez. Tutarlar sabittir (değişken faturalar için ortalama yaz).
 - `.ics` dosyası tüm gün etkinlik ve `VALARM` içerir; uyarının nasıl gösterildiği takvim uygulamasına bağlıdır.
 - Linux'ta Python 3.12 ve 3.13 ile denendi.
+
+## Ödev çözümü (15. bölümün başında gösterildi)
+`odev_odendi.py`: `odendi AD TARİH` ödemeyi `odenenler.json`'a yazar; `yaklasan` ödenenleri ✓ ile işaretler ve toplamın
+yanında ödenen/kalan tutarı gösterir. `hatirlatici.py`'ye dokunmaz. TARİH ödeme günü ya da asıl tarih olabilir; kayıt
+asıl tarihle tutulur, tatil listesi değişip ödeme günü kaysa bile aynı ödeme eşleşir.
+```bash
+python3 odev_odendi.py odendi "Kredi kartı" 2026-12-31 --an 2026-12-29
+# ✓ Kredi kartı 31.12.2026 ödendi olarak kaydedildi
+python3 odev_odendi.py odendi Kira 2027-01-01 --an 2026-12-29
+# ✓ Kira 04.01.2027 (asıl 01.01.2027) ödendi olarak kaydedildi
+python3 odev_odendi.py yaklasan --gun 30 --an 2026-12-29
+#   ✓ 31.12.2026 Per  Kredi kartı      8.750,00 TL
+#   ✓ 04.01.2027 Pzt  Kira            17.500,00 TL  (asıl 01.01 Yılbaşı)
+#     07.01.2027 Per  Dizi aboneliği     229,99 TL
+#   ...
+#   toplam 28.170,39 TL · ödenen 26.250,00 TL · kalan 1.920,39 TL
+```
